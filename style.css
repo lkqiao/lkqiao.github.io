@@ -1066,6 +1066,12 @@ body.dark strong {
   margin: 0;
 }
 
+.project-card__links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
 .project-card__links a {
   font-size: 0.95rem;
   text-decoration: none;
