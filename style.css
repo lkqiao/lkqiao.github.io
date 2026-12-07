@@ -1072,6 +1072,79 @@ body.dark strong {
   gap: 4px;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
+.doc-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.doc-menu__toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.doc-menu__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.doc-menu.open .doc-menu__list {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.project-card__links .doc-menu__list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: inherit;
+  opacity: 1;
+}
+
+.doc-menu__list a:hover {
+  background: var(--bubble-bg-light);
+}
+
+.project-card.menu-open {
+  position: relative;
+  z-index: 5;
+}
+
+body.dark .doc-menu__list {
+  background: rgba(30, 30, 30, 0.95);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .doc-menu__list a:hover {
+  background: var(--bubble-bg-dark);
+}
+
 .project-card__links a {
   font-size: 0.95rem;
   text-decoration: none;

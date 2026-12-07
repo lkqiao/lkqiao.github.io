@@ -665,3 +665,20 @@ document.querySelectorAll('.course-category').forEach(details => {
   });
 });
 
+
+// Documents menu: the stack icon toggles a list of PDFs
+document.querySelectorAll('.doc-menu').forEach((menu) => {
+  const toggle = menu.querySelector('.doc-menu__toggle');
+  const setOpen = (open) => {
+    menu.classList.toggle('open', open);
+    menu.closest('.project-card')?.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!menu.classList.contains('open'));
+  });
+  menu.querySelectorAll('.doc-menu__list a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+});
