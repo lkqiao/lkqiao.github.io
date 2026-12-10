@@ -13,8 +13,8 @@
   --bubble-bg-light: #f7f8fa;
   --bubble-bg-dark: #333333;
   --left-sidebar-width: clamp(220px, 18vw, 320px);
-  /* The open panel sits 40px past the right edge, so the visible part is 40vw */
-  --right-sidebar-width: calc(40vw + 40px);
+  /* The open panel sits 40px past the right edge, so the visible part is 50vw */
+  --right-sidebar-width: calc(50vw + 40px);
   --right-sidebar-transition-duration: 0.5s;
   --cursor-color: #be1919;
 }
