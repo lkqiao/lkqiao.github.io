@@ -13,7 +13,8 @@
   --bubble-bg-light: #f7f8fa;
   --bubble-bg-dark: #333333;
   --left-sidebar-width: clamp(220px, 18vw, 320px);
-  --right-sidebar-width: clamp(300px, 32vw, 520px);
+  /* The open panel sits 40px past the right edge, so the visible part is 40vw */
+  --right-sidebar-width: calc(40vw + 40px);
   --right-sidebar-transition-duration: 0.5s;
   --cursor-color: #be1919;
 }
@@ -394,8 +395,7 @@ body.dark .resume-download-btn:hover img {
 }
 
 .right-sidebar:not(.collapsed) {
-  transform: translateX(0);
-  margin-right: -40px;
+  transform: translateX(40px);
 }
 
 .sidebar-content {
@@ -450,11 +450,12 @@ body.sidebar-open .sidebar-backdrop {
   justify-content: center;
   align-items: center;
   z-index: 1200;
-  transition: right var(--right-sidebar-transition-duration), background-color 0.3s;
+  /* transform, like the panel, so both keep moving if the page stalls */
+  transition: transform var(--right-sidebar-transition-duration) ease, background-color 0.3s;
 }
 
 body.sidebar-open .bubble-toggle {
-  right: calc(var(--right-sidebar-width) - 28px);
+  transform: translateX(calc(38px - var(--right-sidebar-width)));
 }
 
 .bubble-toggle::before {
@@ -688,6 +689,7 @@ body.dark .photo-gallery-wrapper .scroll-arrow:hover {
   scroll-behavior: smooth;
   scrollbar-width: none;
   height: 100%;
+  container-type: size; /* lets the cards size themselves from its height (cqh) */
 }
 
 .right-sidebar .spotify-carousel::-webkit-scrollbar {
@@ -711,8 +713,13 @@ body.dark .photo-gallery-wrapper .scroll-arrow:hover {
 }
 
 .right-sidebar .song-card {
+  /* Height of the title and artist block, reserved under the cover */
+  --song-info-h: 74px;
   flex-shrink: 0;
-  width: clamp(120px, 14vw, 220px);
+  /* Card width = cover side + 28px padding. The cover side is the carousel
+     height minus 20px track padding, 28px card padding, 12px cover margin and
+     the info block, so the cover comes out square. */
+  width: calc(100cqh - 32px - var(--song-info-h));
   height: 100%;
   background-color: #181818;
   border-radius: 12px;
@@ -727,9 +734,9 @@ body.dark .photo-gallery-wrapper .scroll-arrow:hover {
 
 .right-sidebar .song-card img {
   width: 100%;
-  flex: 1;
-  min-height: 0;
-  height: 0;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  flex: none;
   border-radius: 10px;
   margin-bottom: 12px;
   object-fit: cover;
@@ -738,7 +745,9 @@ body.dark .photo-gallery-wrapper .scroll-arrow:hover {
 .right-sidebar .song-info {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .right-sidebar .song-card .song-title {
@@ -752,6 +761,10 @@ body.dark .photo-gallery-wrapper .scroll-arrow:hover {
   margin-bottom: 6px;
   word-break: break-word;
   line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .right-sidebar .song-card p {
@@ -1533,19 +1546,19 @@ body.dark .video-gallery-wrapper .scroll-arrow:hover {
    16. RESPONSIVE
    ============================================= */
 
-@media (max-width: 900px) {
+/* Phone layout. At 1241px and below, the longest project title
+   (Post-Silicon Bring-Up...) wraps to 3 lines in the two-column grid. */
+@media (max-width: 1241px) {
+  body {
+    flex-direction: column;
+  }
+
   .video-card {
     width: calc(100% - 40px);
   }
 
   .project-cards {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    flex-direction: column;
   }
 
   .sidebar {
@@ -1603,7 +1616,6 @@ body.dark .video-gallery-wrapper .scroll-arrow:hover {
     --right-sidebar-width: 85vw;
   }
 
-  .right-sidebar .song-card         { width: clamp(160px, 58vw, 380px); }
   .right-sidebar .song-card h4      { font-size: 1rem; }
   .right-sidebar .song-card p       { font-size: 0.85rem; }
   .right-sidebar .song-card .song-title { font-size: 15px; }
@@ -1614,7 +1626,6 @@ body.dark .video-gallery-wrapper .scroll-arrow:hover {
     --right-sidebar-width: 92vw;
   }
 
-  .right-sidebar .song-card         { width: clamp(160px, 72vw, 340px); }
   .right-sidebar .song-card h4      { font-size: 0.9rem; }
   .right-sidebar .song-card p       { font-size: 0.8rem; }
   .right-sidebar .song-card .song-title { font-size: 14px; }

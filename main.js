@@ -19,7 +19,6 @@ toggle.addEventListener('click', () => {
 // ==== RIGHT SIDEBAR TOGGLE ====
 const toggleBtn = document.getElementById('sidebarToggle');
 const sidebar = document.getElementById('rightSidebar');
-const backdrop = document.querySelector('.sidebar-backdrop');
 const body = document.body;
 
 body.classList.add('has-right-sidebar'); // layout flag
@@ -50,13 +49,22 @@ toggleBtn.addEventListener('click', () => {
   updateSidebarState();
 });
 
-// Close sidebar on backdrop click
-if (backdrop) {
-  backdrop.addEventListener('click', () => {
-    sidebar.classList.add('collapsed');
-    updateSidebarState();
-  });
+function closeSidebar() {
+  if (sidebar.classList.contains('collapsed')) return;
+  sidebar.classList.add('collapsed');
+  updateSidebarState();
 }
+
+// Close on a click anywhere outside the sidebar and its toggle. Capture phase,
+// so handlers that stop propagation (the documents menu) cannot block it.
+document.addEventListener('click', (e) => {
+  if (sidebar.contains(e.target) || toggleBtn.contains(e.target)) return;
+  closeSidebar();
+}, true);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeSidebar();
+});
 
 // ==== SPOTIFY-STYLE CAROUSEL ====
 const carousel = document.getElementById("carousel");
